@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Christmas Product Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --xmas-green: #165b33;
+            --xmas-green-dark: #0f4425;
+            --xmas-red: #bb2528;
+            --xmas-red-dark: #941b1e;
+            --xmas-gold: #d4a017;
+            --xmas-gold-light: #f8b229;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef5f0 0%, #faf6ee 50%, #fbf0f0 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, 'Noto Sans Thai', sans-serif;
+        }
+
+        .snowflakes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -8%;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 6px rgba(22, 91, 51, 0.25);
+            user-select: none;
+            animation: snowfall linear infinite;
+        }
+
+        .snowflake:nth-child(1) { left: 6%;  font-size: 1rem;   animation-duration: 12s; animation-delay: 0s; }
+        .snowflake:nth-child(2) { left: 16%; font-size: 1.4rem; animation-duration: 16s; animation-delay: 2s; }
+        .snowflake:nth-child(3) { left: 28%; font-size: 0.9rem; animation-duration: 11s; animation-delay: 4s; }
+        .snowflake:nth-child(4) { left: 41%; font-size: 1.2rem; animation-duration: 15s; animation-delay: 1s; }
+        .snowflake:nth-child(5) { left: 53%; font-size: 1.5rem; animation-duration: 18s; animation-delay: 3s; }
+        .snowflake:nth-child(6) { left: 66%; font-size: 1rem;   animation-duration: 13s; animation-delay: 5s; }
+        .snowflake:nth-child(7) { left: 77%; font-size: 1.3rem; animation-duration: 17s; animation-delay: 0.5s; }
+        .snowflake:nth-child(8) { left: 88%; font-size: 1.1rem; animation-duration: 14s; animation-delay: 2.5s; }
+        .snowflake:nth-child(9) { left: 95%; font-size: 0.9rem; animation-duration: 12s; animation-delay: 6s; }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(115vh) translateX(35px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .xmas-stripe {
+            height: 6px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--xmas-red),
+                var(--xmas-red) 12px,
+                #ffffff 12px,
+                #ffffff 22px,
+                var(--xmas-green) 22px,
+                var(--xmas-green) 34px,
+                #ffffff 34px,
+                #ffffff 44px
+            );
+        }
+
+        .xmas-hero {
+            background:
+                radial-gradient(circle at 92% 18%, rgba(248, 178, 41, 0.25) 0%, transparent 45%),
+                linear-gradient(135deg, var(--xmas-green-dark) 0%, var(--xmas-green) 65%, #1d7040 100%);
+            color: #ffffff;
+            border: 1px solid rgba(248, 178, 41, 0.35);
+        }
+
+        .xmas-card {
+            border: 1px solid rgba(22, 91, 51, 0.18) !important;
+            background-color: #ffffff;
+        }
+
+        .xmas-card-header {
+            background: linear-gradient(90deg, #f4f9f5 0%, #fffdf8 100%);
+            border-bottom: 1px solid rgba(22, 91, 51, 0.14);
+            color: var(--xmas-green-dark);
+        }
+
+        .form-label {
+            color: var(--xmas-green-dark);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--xmas-green);
+            box-shadow: 0 0 0 0.2rem rgba(22, 91, 51, 0.18);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--xmas-green);
+            border-color: var(--xmas-green);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--xmas-green);
+            box-shadow: 0 0 0 0.2rem rgba(22, 91, 51, 0.18);
+        }
+
+        .btn-xmas-red {
+            background-color: var(--xmas-red);
+            border-color: var(--xmas-red);
+            color: #ffffff;
+        }
+
+        .btn-xmas-red:hover,
+        .btn-xmas-red:focus {
+            background-color: var(--xmas-red-dark);
+            border-color: var(--xmas-red-dark);
+            color: #ffffff;
+        }
+
+        .btn-xmas-green {
+            background-color: var(--xmas-green);
+            border-color: var(--xmas-green);
+            color: #ffffff;
+        }
+
+        .btn-xmas-green:hover,
+        .btn-xmas-green:focus {
+            background-color: var(--xmas-green-dark);
+            border-color: var(--xmas-green-dark);
+            color: #ffffff;
+        }
+
+        .btn-xmas-outline-green {
+            color: var(--xmas-green);
+            border-color: var(--xmas-green);
+            background-color: #ffffff;
+        }
+
+        .btn-xmas-outline-green:hover {
+            background-color: var(--xmas-green);
+            color: #ffffff;
+        }
+
+        .btn-xmas-outline-red {
+            color: var(--xmas-red);
+            border-color: var(--xmas-red);
+            background-color: #ffffff;
+        }
+
+        .btn-xmas-outline-red:hover {
+            background-color: var(--xmas-red);
+            color: #ffffff;
+        }
+
+        .btn-collapse-toggle .chevron-icon {
+            transition: transform 0.25s ease;
+        }
+
+        .btn-collapse-toggle[aria-expanded="true"] .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .border-dashed {
+            border-style: dashed !important;
+        }
+
+        .image-upload-box {
+            background-color: #f7fbf8;
+            border: 1px dashed rgba(22, 91, 51, 0.3);
+        }
+
+        .image-preview-frame {
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(22, 91, 51, 0.2);
+            background-color: #ffffff;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .image-preview-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card {
+            border-color: rgba(22, 91, 51, 0.2) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.65rem 1.25rem rgba(22, 91, 51, 0.14) !important;
+            border-color: var(--xmas-gold) !important;
+        }
+
+        .product-img-wrap {
+            position: relative;
+            height: 170px;
+            overflow: hidden;
+            background-color: #f4f9f5;
+            border-bottom: 1px solid rgba(22, 91, 51, 0.12);
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (min-width: 576px) {
+            .product-img-wrap {
+                height: auto;
+                min-height: 195px;
+                border-bottom: none;
+                border-right: 1px solid rgba(22, 91, 51, 0.12);
+            }
+
+            .product-img-wrap img {
+                position: absolute;
+                inset: 0;
+            }
+        }
+
+        .cart-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(22, 91, 51, 0.18);
+            flex-shrink: 0;
+        }
+
+        .product-price {
+            color: var(--xmas-red);
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .cart-summary-box {
+            background: linear-gradient(90deg, #f4f9f5 0%, #fef9ed 100%);
+            border-top: 1px solid rgba(22, 91, 51, 0.15);
+        }
+
+        .toast-container {
+            z-index: 1080;
+        }
+    </style>
+    <script>
+        var products = [];
+        var cart = [];
+        var nextProductId = 1;
+        var selectedImageDataUrl = '';
+        var selectedImageName = '';
+        var isReadingImage = false;
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPrice(amount) {
+            const num = Number(amount) || 0;
+            return '฿' + num.toLocaleString('th-TH', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function isValidImageUrl(url) {
+            const trimmed = (url || '').trim();
+            if (!trimmed) return false;
+            if (/^data:image\//i.test(trimmed)) return true;
+            if (/^https?:\/\//i.test(trimmed)) return true;
+            if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return true;
+            return false;
+        }
+
+        function getCategoryIcon(category) {
+            if (category === 'electronics') {
+                return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`;
+            }
+            if (category === 'clothing') {
+                return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`;
+            }
+            if (category === 'books') {
+                return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+            }
+            return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>`;
+        }
+
+        function getPlaceholderImage(category) {
+            const bgMap = {
+                electronics: '%23eaf2fb',
+                clothing: '%23fbeeee',
+                books: '%23fef7e6'
+            };
+            const bg = bgMap[category] || '%23edf5ef';
+            return `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='${bg}'/%3E%3Crect x='43' y='68' width='64' height='46' rx='6' fill='%23bb2528'/%3E%3Crect x='38' y='54' width='74' height='18' rx='4' fill='%23d63336'/%3E%3Crect x='70' y='54' width='10' height='60' fill='%23f8b229'/%3E%3Crect x='43' y='84' width='64' height='9' fill='%23f8b229'/%3E%3Ccircle cx='66' cy='48' r='8' fill='none' stroke='%23f8b229' stroke-width='5'/%3E%3Ccircle cx='84' cy='48' r='8' fill='none' stroke='%23f8b229' stroke-width='5'/%3E%3Ccircle cx='28' cy='32' r='3' fill='%23165b33' opacity='0.35'/%3E%3Ccircle cx='122' cy='28' r='2.5' fill='%23d4a017' opacity='0.5'/%3E%3Ccircle cx='124' cy='116' r='3' fill='%23165b33' opacity='0.3'/%3E%3Ccircle cx='26' cy='120' r='2.5' fill='%23bb2528' opacity='0.3'/%3E%3C/svg%3E`;
+        }
+
+        function handleImageError(img) {
+            img.onerror = null;
+            img.src = getPlaceholderImage(img.dataset.category || '');
+        }
+
+        function handlePreviewError(img) {
+            img.onerror = null;
+            const category = document.getElementById('productCategory').value;
+            img.src = getPlaceholderImage(category);
+            document.getElementById('imagePreviewHint').textContent = 'โหลดรูปจาก URL ไม่สำเร็จ (จะแสดงรูปกล่องของขวัญแทน)';
+        }
+
+        function handleImageFileChange(event) {
+            const fileInput = event.target;
+            const file = fileInput.files && fileInput.files[0];
+
+            if (!file) {
+                selectedImageDataUrl = '';
+                selectedImageName = '';
+                updateImagePreview();
+                return;
+            }
+
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file.', true);
+                fileInput.value = '';
+                selectedImageDataUrl = '';
+                selectedImageName = '';
+                updateImagePreview();
+                return;
+            }
+
+            const maxSizeBytes = 5 * 1024 * 1024;
+            if (file.size > maxSizeBytes) {
+                showToast('Image file must be 5 MB or smaller.', true);
+                fileInput.value = '';
+                selectedImageDataUrl = '';
+                selectedImageName = '';
+                updateImagePreview();
+                return;
+            }
+
+            document.getElementById('productImageUrl').value = '';
+            selectedImageName = file.name;
+            isReadingImage = true;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                selectedImageDataUrl = e.target.result;
+                isReadingImage = false;
+                updateImagePreview();
+            };
+            reader.onerror = function () {
+                selectedImageDataUrl = '';
+                selectedImageName = '';
+                isReadingImage = false;
+                showToast('Could not read the selected image file.', true);
+                updateImagePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUrlInput() {
+            const urlInput = document.getElementById('productImageUrl');
+            if (urlInput.value.trim()) {
+                document.getElementById('productImageFile').value = '';
+                selectedImageDataUrl = '';
+                selectedImageName = '';
+            }
+            updateImagePreview();
+        }
+
+        function clearSelectedImage() {
+            document.getElementById('productImageFile').value = '';
+            document.getElementById('productImageUrl').value = '';
+            selectedImageDataUrl = '';
+            selectedImageName = '';
+            isReadingImage = false;
+            updateImagePreview();
+        }
+
+        function updateImagePreview() {
+            const previewImg = document.getElementById('imagePreview');
+            const previewHint = document.getElementById('imagePreviewHint');
+            const clearBtn = document.getElementById('clearImageBtn');
+            const category = document.getElementById('productCategory').value;
+            const urlVal = document.getElementById('productImageUrl').value.trim();
+
+            previewImg.onerror = null;
+
+            if (selectedImageDataUrl) {
+                previewImg.src = selectedImageDataUrl;
+                previewHint.textContent = selectedImageName
+                    ? `ไฟล์ที่เลือก: ${selectedImageName}`
+                    : 'เลือกรูปภาพจากเครื่องแล้ว';
+                clearBtn.classList.remove('d-none');
+                clearBtn.classList.add('d-inline-flex');
+                return;
+            }
+
+            if (urlVal && isValidImageUrl(urlVal)) {
+                previewImg.onerror = function () {
+                    handlePreviewError(previewImg);
+                };
+                previewImg.src = urlVal;
+                previewHint.textContent = 'กำลังใช้รูปภาพจาก URL / พาธไฟล์';
+                clearBtn.classList.remove('d-none');
+                clearBtn.classList.add('d-inline-flex');
+                return;
+            }
+
+            if (urlVal) {
+                previewImg.src = getPlaceholderImage(category);
+                previewHint.textContent = 'รูปแบบลิงก์รูปภาพไม่ถูกต้อง';
+                clearBtn.classList.remove('d-none');
+                clearBtn.classList.add('d-inline-flex');
+                return;
+            }
+
+            previewImg.src = getPlaceholderImage(category);
+            previewHint.textContent = 'รองรับ JPG, PNG, GIF, WebP (ไม่เกิน 5 MB) หรือวางลิงก์รูปภาพ — ถ้าไม่ใส่จะใช้รูปกล่องของขวัญ';
+            clearBtn.classList.remove('d-inline-flex');
+            clearBtn.classList.add('d-none');
+        }
+
+        function showToast(message, isError = false) {
+            const toastEl = document.getElementById('toast-container');
+            const toastTitle = toastEl.querySelector('.toast-title');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastBody = toastEl.querySelector('.toast-body');
+
+            toastBody.textContent = message;
+            toastEl.classList.remove('border-success', 'border-danger');
+            toastTitle.classList.remove('text-success', 'text-danger');
+            toastIcon.classList.remove('text-success', 'text-danger');
+
+            if (isError) {
+                toastEl.classList.add('border-danger');
+                toastEl.style.borderLeftColor = '#bb2528';
+                toastTitle.textContent = 'Notice!';
+                toastTitle.classList.add('text-danger');
+                toastIcon.classList.add('text-danger');
+                toastIcon.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`;
+            } else {
+                toastEl.classList.add('border-success');
+                toastEl.style.borderLeftColor = '#165b33';
+                toastTitle.textContent = 'Success!';
+                toastTitle.classList.add('text-success');
+                toastIcon.classList.add('text-success');
+                toastIcon.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
+            }
+
+            if (typeof bootstrap !== 'undefined') {
+                const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+                toast.show();
+            } else {
+                alert(message);
+            }
+        }
+
+        function submitForm() {
+            if (isReadingImage) {
+                showToast('Please wait a moment while the image loads.', true);
+                return;
+            }
+
+            const productName = document.getElementById('productName').value.trim();
+            const productDescription = document.getElementById('productDescription').value.trim();
+            const productCategory = document.getElementById('productCategory').value;
+            const rawPrice = document.getElementById('productPrice').value.trim();
+            const imageUrlInput = document.getElementById('productImageUrl').value.trim();
+            const isActive = document.getElementById('active').checked;
+
+            if (!productName) {
+                showToast('Please enter a product name.', true);
+                return;
+            }
+
+            const productPrice = Number(rawPrice);
+            if (rawPrice === '' || Number.isNaN(productPrice) || productPrice < 0) {
+                showToast('Please enter a valid price (0 or higher).', true);
+                return;
+            }
+
+            let productImage = '';
+            if (selectedImageDataUrl) {
+                productImage = selectedImageDataUrl;
+            } else if (imageUrlInput) {
+                if (!isValidImageUrl(imageUrlInput)) {
+                    showToast('Please enter a valid image URL or file path.', true);
+                    return;
+                }
+                productImage = imageUrlInput;
+            }
+
+            const product = {
+                id: nextProductId++,
+                name: productName,
+                description: productDescription,
+                category: productCategory,
+                price: productPrice,
+                image: productImage,
+                active: isActive
+            };
+
+            products.push(product);
+
+            document.getElementById('productName').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productCategory').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('active').checked = false;
+            clearSelectedImage();
+            document.getElementById('keyword').value = '';
+            document.getElementById('categoryFilter').value = '';
+
+            displayProducts();
+            showToast('Product saved successfully!', false);
+        }
+
+        function clearSearch() {
+            const keywordInput = document.getElementById('keyword');
+            keywordInput.value = '';
+            document.getElementById('categoryFilter').value = '';
+            keywordInput.focus();
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const productList = document.getElementById('productList');
+            const countText = document.getElementById('productCountText');
+            productList.innerHTML = '';
+
+            const rawKeyword = document.getElementById('keyword').value.trim();
+            const searchQuery = rawKeyword.toLowerCase();
+            const selectedCategory = document.getElementById('categoryFilter').value;
+            let filteredProducts = [];
+
+            products.forEach((product) => {
+                const matchKeyword =
+                    product.name.toLowerCase().includes(searchQuery) ||
+                    product.description.toLowerCase().includes(searchQuery) ||
+                    product.category.toLowerCase().includes(searchQuery);
+                const matchCategory = !selectedCategory || product.category === selectedCategory;
+
+                if (matchKeyword && matchCategory) {
+                    filteredProducts.push(product);
+                }
+            });
+
+            if (searchQuery || selectedCategory) {
+                countText.textContent = `${filteredProducts.length} / ${products.length} items`;
+            } else {
+                countText.textContent = `${filteredProducts.length} ${filteredProducts.length === 1 ? 'item' : 'items'}`;
+            }
+
+            if (filteredProducts.length === 0) {
+                const isFiltering = Boolean(searchQuery || selectedCategory);
+                let emptyText = 'ยังไม่มีรายการสินค้า ลองเพิ่มสินค้าด้านบนแล้วกด Submit';
+                if (searchQuery && selectedCategory) {
+                    emptyText = `ไม่พบสินค้า "${escapeHtml(rawKeyword)}" ในหมวดหมู่ ${escapeHtml(selectedCategory)}`;
+                } else if (searchQuery) {
+                    emptyText = `ไม่พบสินค้าที่ตรงกับคำค้นหา "${escapeHtml(rawKeyword)}"`;
+                } else if (selectedCategory) {
+                    emptyText = `ยังไม่มีสินค้าในหมวดหมู่ ${escapeHtml(selectedCategory)}`;
+                }
+
+                const emptyIcon = isFiltering
+                    ? `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#bb2528" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8.5 8.5 5 5"/><path d="m13.5 8.5-5 5"/></svg>`
+                    : `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#165b33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>`;
+
+                productList.innerHTML = `
+                    <div class="col-12">
+                        <div class="border border-2 border-dashed rounded-3 text-center text-muted py-5 px-3"
+                             style="border-color: rgba(22, 91, 51, 0.25) !important; background-color: #f7fbf8;">
+                            <div class="mb-2 opacity-75">${emptyIcon}</div>
+                            <div>${emptyText}</div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredProducts.forEach((product) => {
+                const categoryLabel = product.category
+                    ? product.category.charAt(0).toUpperCase() + product.category.slice(1)
+                    : 'Uncategorized';
+                const statusBadge = product.active
+                    ? `<span class="badge rounded-pill d-inline-flex align-items-center gap-1 px-2 py-1" style="background-color: #e6f4ea; color: #165b33; border: 1px solid #b7dfc1;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            Active
+                       </span>`
+                    : `<span class="badge rounded-pill d-inline-flex align-items-center gap-1 px-2 py-1" style="background-color: #f3f4f6; color: #6c757d; border: 1px solid #dee2e6;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+                            Inactive
+                       </span>`;
+                const imgSrc = product.image ? product.image : getPlaceholderImage(product.category);
+
+                const productItem = document.createElement('div');
+                productItem.className = 'col-12 col-md-6 col-xl-4';
+                productItem.innerHTML = `
+                    <div class="card product-card border rounded-3 shadow-sm h-100 overflow-hidden">
+                        <div class="xmas-stripe" style="height: 4px;"></div>
+                        <div class="row g-0 h-100">
+                            <div class="col-12 col-sm-4 product-img-wrap">
+                                <img src="${escapeHtml(imgSrc)}"
+                                     data-category="${escapeHtml(product.category)}"
+                                     onerror="handleImageError(this)"
+                                     alt="${escapeHtml(product.name)}">
+                            </div>
+                            <div class="col-12 col-sm-8" style="min-width: 0;">
+                                <div class="card-body d-flex flex-column h-100 p-3">
+                                    <h5 class="card-title mb-2 d-flex align-items-center gap-2" style="color: #0f4425;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#d4a017" class="flex-shrink-0" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+                                        <span class="text-truncate">${escapeHtml(product.name)}</span>
+                                    </h5>
+                                    <p class="card-text text-secondary small mb-2 d-flex align-items-start gap-2">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1 opacity-75" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+                                        <span>${product.description ? escapeHtml(product.description) : 'ไม่มีรายละเอียดเพิ่มเติม'}</span>
+                                    </p>
+                                    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                                        <span class="badge bg-light text-dark border rounded-pill d-inline-flex align-items-center gap-1 px-2 py-1">
+                                            ${getCategoryIcon(product.category)}
+                                            ${escapeHtml(categoryLabel)}
+                                        </span>
+                                        ${statusBadge}
+                                    </div>
+                                    <div class="mt-auto pt-2 border-top d-flex flex-column gap-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="small text-muted">Price</span>
+                                            <span class="product-price">${formatPrice(product.price)}</span>
+                                        </div>
+                                        <button type="button"
+                                                class="btn btn-xmas-red btn-sm w-100 d-inline-flex align-items-center justify-content-center gap-2 shadow-sm"
+                                                onclick="addToCart(${product.id})">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                            Add to cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productList.appendChild(productItem);
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product) {
+                return;
+            }
+
+            const existingItem = cart.find((item) => item.productId === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    productId: product.id,
+                    name: product.name,
+                    category: product.category,
+                    price: product.price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+
+            displayCart();
+            showToast(`Added "${product.name}" to cart!`, false);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find((entry) => entry.productId === productId);
+            if (!item) {
+                return;
+            }
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter((entry) => entry.productId !== productId);
+            }
+
+            displayCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter((entry) => entry.productId !== productId);
+            displayCart();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                return;
+            }
+            cart = [];
+            displayCart();
+            showToast('Cart cleared!', false);
+        }
+
+        function displayCart() {
+            const cartItemsEl = document.getElementById('cartItems');
+            const cartCountText = document.getElementById('cartCountText');
+            const cartTotalQtyEl = document.getElementById('cartTotalQty');
+            const cartTotalEl = document.getElementById('cartTotal');
+            const headerCartCount = document.getElementById('headerCartCount');
+            const headerCartTotal = document.getElementById('headerCartTotal');
+            const clearCartBtn = document.getElementById('clearCartBtn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountText.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+            cartTotalQtyEl.textContent = totalQty;
+            cartTotalEl.textContent = formatPrice(totalPrice);
+            headerCartCount.textContent = totalQty;
+            headerCartTotal.textContent = formatPrice(totalPrice);
+            clearCartBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="border border-2 border-dashed rounded-3 text-center text-muted py-4 px-3"
+                         style="border-color: rgba(187, 37, 40, 0.25) !important; background-color: #fdf8f8;">
+                        <div class="mb-2 opacity-75">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#bb2528" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        </div>
+                        <div>ยังไม่มีสินค้าในตะกร้า กดปุ่ม <strong>Add to cart</strong> บนการ์ดสินค้าเพื่อเพิ่มรายการ</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const rows = cart.map((item) => {
+                const categoryLabel = item.category
+                    ? item.category.charAt(0).toUpperCase() + item.category.slice(1)
+                    : 'Uncategorized';
+                const subtotal = item.price * item.qty;
+                const thumbSrc = item.image ? item.image : getPlaceholderImage(item.category);
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="${escapeHtml(thumbSrc)}"
+                                     data-category="${escapeHtml(item.category)}"
+                                     onerror="handleImageError(this)"
+                                     class="cart-thumb"
+                                     alt="${escapeHtml(item.name)}">
+                                <div>
+                                    <div class="fw-semibold" style="color: #0f4425;">${escapeHtml(item.name)}</div>
+                                    <span class="badge bg-light text-dark border rounded-pill d-inline-flex align-items-center gap-1 px-2 py-1 mt-1" style="font-weight: 500;">
+                                        ${getCategoryIcon(item.category)}
+                                        ${escapeHtml(categoryLabel)}
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-end align-middle text-nowrap">${formatPrice(item.price)}</td>
+                        <td class="text-center align-middle">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Adjust quantity">
+                                <button type="button" class="btn btn-outline-secondary" onclick="updateCartQty(${item.productId}, -1)">-</button>
+                                <span class="btn btn-light border disabled text-dark fw-semibold" style="min-width: 38px; opacity: 1;">${item.qty}</span>
+                                <button type="button" class="btn btn-outline-secondary" onclick="updateCartQty(${item.productId}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td class="text-end align-middle fw-semibold text-nowrap" style="color: #bb2528;">${formatPrice(subtotal)}</td>
+                        <td class="text-end align-middle">
+                            <button type="button"
+                                    class="btn btn-sm btn-xmas-outline-red d-inline-flex align-items-center justify-content-center p-1"
+                                    title="Remove item"
+                                    aria-label="Remove item"
+                                    onclick="removeFromCart(${item.productId})">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            cartItemsEl.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Product</th>
+                                <th class="text-end text-nowrap">Unit Price</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-end text-nowrap">Subtotal</th>
+                                <th class="text-end" style="width: 48px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+    </script>
+</head>
+
+<body class="py-4" onload="updateImagePreview(); displayProducts(); displayCart();">
+    <div class="snowflakes" aria-hidden="true">
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❆</span>
+    </div>
+
+    <div class="container main-wrapper">
+        <div class="xmas-hero rounded-4 shadow-sm mb-4 overflow-hidden">
+            <div class="xmas-stripe"></div>
+            <div class="p-3 p-md-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-white p-2 shadow-sm d-flex align-items-center justify-content-center">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <polygon points="12,3 5,11 9,11 4,17 20,17 15,11 19,11" fill="#165b33"/>
+                            <rect x="10" y="17" width="4" height="4" rx="0.5" fill="#7c4d25"/>
+                            <circle cx="12" cy="3" r="1.9" fill="#f8b229"/>
+                            <circle cx="9.5" cy="13.5" r="1.2" fill="#bb2528"/>
+                            <circle cx="14.5" cy="14.5" r="1.2" fill="#f8b229"/>
+                            <circle cx="12" cy="9" r="1" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Christmas Product Manager</h4>
+                        <small class="text-white-50">จัดการรายการของขวัญ เพิ่มรูปสินค้า กรองสินค้า และสรุปยอดตะกร้า</small>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a href="#cartSection"
+                       class="btn btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 text-decoration-none shadow-sm"
+                       style="background-color: #ffffff; color: #0f4425; border: 1px solid rgba(248, 178, 41, 0.7);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bb2528" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        <span class="fw-semibold"><span id="headerCartCount">0</span></span>
+                        <span class="text-muted">|</span>
+                        <span id="headerCartTotal" class="fw-bold" style="color: #bb2528;">฿0.00</span>
+                    </a>
+                    <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                          style="background-color: rgba(187, 37, 40, 0.92); color: #fff; border: 1px solid rgba(248, 178, 41, 0.65);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
+                        Merry Christmas
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card xmas-card rounded-4 shadow-sm mb-4 overflow-hidden">
+            <div class="xmas-stripe"></div>
+            <div class="card-header xmas-card-header py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h5 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                    <span class="rounded-2 p-1 d-inline-flex align-items-center justify-content-center"
+                          style="background-color: #fbeeee; color: #bb2528;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+                    </span>
+                    Add New Product
+                </h5>
+                <button class="btn btn-xmas-outline-green btn-sm rounded-pill px-3 d-inline-flex align-items-center gap-1 btn-collapse-toggle"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#productForm"
+                        aria-expanded="true"
+                        aria-controls="productForm">
+                    Collapse form
+                    <svg class="chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            </div>
+            <div id="productForm" class="collapse show">
+                <div class="card-body p-3 p-md-4" style="background-color: #f9fbf9;">
+                    <form class="bg-white border rounded-3 p-3 p-md-4 shadow-sm"
+                          style="border-color: rgba(22, 91, 51, 0.16) !important;"
+                          onsubmit="submitForm(); return false;">
+                        <div class="mb-3">
+                            <label for="productName" class="form-label fw-medium d-inline-flex align-items-center gap-2">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bb2528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/><circle cx="7" cy="7" r="1.5" fill="#bb2528" stroke="none"/></svg>
+                                Product Name:
+                            </label>
+                            <input type="text"
+                                   name="productName"
+                                   id="productName"
+                                   class="form-control border-secondary-subtle"
+                                   placeholder="e.g. Christmas Gift Box">
+                        </div>
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label fw-medium d-inline-flex align-items-center gap-2">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#165b33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+                                Product Description:
+                            </label>
+                            <textarea
+                                   name="productDescription"
+                                   id="productDescription"
+                                   class="form-control border-secondary-subtle"
+                                   rows="3"
+                                   placeholder="รายละเอียดสินค้าหรือข้อความอวยพร..."></textarea>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6">
+                                <label for="productCategory" class="form-label fw-medium d-inline-flex align-items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                                    Product Category:
+                                </label>
+                                <select name="productCategory"
+                                        id="productCategory"
+                                        class="form-select border-secondary-subtle"
+                                        onchange="updateImagePreview()">
+                                    <option value="">Select a category</option>
+                                    <option value="electronics">💻 Electronics</option>
+                                    <option value="clothing">👕 Clothing</option>
+                                    <option value="books">📚 Books</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="productPrice" class="form-label fw-medium d-inline-flex align-items-center gap-2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bb2528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8h3a2 2 0 1 1 0 4h-3"/><path d="M10 12h3.5a2 2 0 1 1 0 4H10"/><path d="M10 7v10"/></svg>
+                                    Price (THB):
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-secondary-subtle fw-semibold" style="color: #bb2528;">฿</span>
+                                    <input type="number"
+                                           name="productPrice"
+                                           id="productPrice"
+                                           class="form-control border-secondary-subtle"
+                                           min="0"
+                                           step="0.01"
+                                           placeholder="e.g. 299.00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="productImageFile" class="form-label fw-medium d-inline-flex align-items-center gap-2">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#165b33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                Product Image (Optional):
+                            </label>
+                            <div class="image-upload-box rounded-3 p-3">
+                                <div class="d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                                    <div class="image-preview-frame rounded-3 shadow-sm">
+                                        <img id="imagePreview" src="" alt="Product preview">
+                                    </div>
+                                    <div class="flex-grow-1" style="min-width: 0;">
+                                        <input type="file"
+                                               id="productImageFile"
+                                               class="form-control form-control-sm border-secondary-subtle mb-2"
+                                               accept="image/*"
+                                               onchange="handleImageFileChange(event)">
+                                        <div class="input-group input-group-sm mb-2">
+                                            <span class="input-group-text bg-white border-secondary-subtle" style="color: #d4a017;">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                            </span>
+                                            <input type="text"
+                                                   id="productImageUrl"
+                                                   class="form-control border-secondary-subtle"
+                                                   placeholder="หรือวาง URL รูปภาพ / พาธไฟล์ เช่น https://... หรือ images/gift.jpg"
+                                                   oninput="handleImageUrlInput()">
+                                        </div>
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                            <small id="imagePreviewHint" class="text-muted"></small>
+                                            <button type="button"
+                                                    id="clearImageBtn"
+                                                    class="btn btn-xmas-outline-red btn-sm py-0 px-2 d-none align-items-center gap-1"
+                                                    onclick="clearSelectedImage()">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                                ลบรูป
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input class="form-check-input border-secondary-subtle"
+                                   type="checkbox"
+                                   name="active" id="active">
+                            <label class="form-check-label d-inline-flex align-items-center gap-1" for="active">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#165b33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                Active
+                            </label>
+                        </div>
+                        <button type="button"
+                                class="btn btn-xmas-red px-4 d-inline-flex align-items-center gap-2 shadow-sm"
+                                onclick="submitForm()">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                            Submit
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="card xmas-card rounded-4 shadow-sm mb-4 overflow-hidden">
+            <div class="xmas-stripe"></div>
+            <div class="card-body p-3 p-md-4">
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-secondary-subtle" style="color: #165b33;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <input type="text"
+                                   id="keyword"
+                                   class="form-control border-secondary-subtle"
+                                   placeholder="Search products..."
+                                   aria-label="Search products"
+                                   oninput="displayProducts()"
+                                   onkeydown="if (event.key === 'Enter') displayProducts()">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-secondary-subtle" style="color: #d4a017;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                            </span>
+                            <select id="categoryFilter"
+                                    class="form-select border-secondary-subtle"
+                                    aria-label="Filter by category"
+                                    onchange="displayProducts()">
+                                <option value="">All Categories</option>
+                                <option value="electronics">💻 Electronics</option>
+                                <option value="clothing">👕 Clothing</option>
+                                <option value="books">📚 Books</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex gap-2">
+                        <button class="btn btn-xmas-green flex-fill d-inline-flex align-items-center justify-content-center gap-1"
+                                type="button"
+                                onclick="displayProducts()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            Search
+                        </button>
+                        <button class="btn btn-xmas-outline-red flex-fill d-inline-flex align-items-center justify-content-center gap-1"
+                                type="button"
+                                onclick="clearSearch()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                    <h5 class="mb-0 fw-semibold d-flex align-items-center gap-2" style="color: #0f4425;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#165b33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        Products:
+                    </h5>
+                    <span id="productCount"
+                          class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                          style="background-color: #fef7e6; color: #8c6400; border: 1px solid #f0d484;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="#d4a017" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+                        <span id="productCountText">0 items</span>
+                    </span>
+                </div>
+
+                <div id="productList" class="row g-3"></div>
+            </div>
+        </div>
+
+        <div id="cartSection" class="card xmas-card rounded-4 shadow-sm overflow-hidden">
+            <div class="xmas-stripe"></div>
+            <div class="card-header xmas-card-header py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h5 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                    <span class="rounded-2 p-1 d-inline-flex align-items-center justify-content-center"
+                          style="background-color: #e6f4ea; color: #165b33;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    </span>
+                    Shopping Cart
+                </h5>
+                <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                      style="background-color: #fbeeee; color: #bb2528; border: 1px solid #f1c2c3;">
+                    <span id="cartCountText">0 items</span>
+                </span>
+            </div>
+            <div class="card-body p-3 p-md-4">
+                <div id="cartItems"></div>
+            </div>
+            <div class="cart-summary-box p-3 p-md-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted">รวมสินค้าทั้งหมด:</span>
+                    <span class="fw-semibold" style="color: #0f4425;"><span id="cartTotalQty">0</span> ชิ้น</span>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <div class="d-flex align-items-baseline gap-2">
+                        <span class="fw-medium" style="color: #0f4425;">Total Price:</span>
+                        <span id="cartTotal" class="fs-4 fw-bold" style="color: #bb2528;">฿0.00</span>
+                    </div>
+                    <button id="clearCartBtn"
+                            type="button"
+                            class="btn btn-xmas-outline-red btn-sm px-3 d-inline-flex align-items-center gap-1"
+                            onclick="clearCart()"
+                            disabled>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                        Clear Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast border-0 border-start border-4 shadow-lg rounded-3 overflow-hidden"
+             style="border-left-color: #165b33;"
+             role="alert" id="toast-container">
+            <div class="xmas-stripe" style="height: 4px;"></div>
+            <div class="toast-header bg-white border-bottom d-flex align-items-center gap-2">
+                <span id="toastIcon" class="d-inline-flex text-success">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </span>
+                <h6 class="toast-title me-auto mb-0 fw-semibold text-success">Success!</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body bg-white">
+                Product saved successfully!
+            </div>
+        </div>
+    </div>
+</body>
+</html>
