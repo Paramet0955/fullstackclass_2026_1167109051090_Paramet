@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โปรแกรมเครื่องคิดเลข</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #e2e8f0, #cbd5e1);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+    }
+
+    .workspace {
+      display: flex;
+      gap: 24px;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* =========================================
+       ตัวเครื่องคิดเลข (Component หลัก)
+       ========================================= */
+    .calculator {
+      width: 340px;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #2b313c, #181c24);
+      border-radius: 26px;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 24px 48px rgba(15, 23, 42, 0.45),
+        0 6px 12px rgba(15, 23, 42, 0.25),
+        inset 0 2px 3px rgba(255, 255, 255, 0.08);
+    }
+
+    .calc-brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .brand-name {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-model {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    /* แผงโซลาร์จำลอง */
+    .solar-panel {
+      width: 88px;
+      height: 24px;
+      border-radius: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        #3b2a24 0px,
+        #3b2a24 19px,
+        #1f1714 19px,
+        #1f1714 22px
+      );
+      border: 2px solid #0f1218;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    /* หน้าจอ LCD */
+    .display-bezel {
+      background-color: #11141a;
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .display-screen {
+      background: linear-gradient(180deg, #c6d3b8 0%, #d4dfc7 100%);
+      border-radius: 9px;
+      padding: 12px 14px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      overflow: hidden;
+      box-shadow:
+        inset 0 3px 8px rgba(30, 41, 20, 0.25),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .display-expression {
+      width: 100%;
+      text-align: right;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.9rem;
+      color: #3f4f32;
+      min-height: 1.2em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .display-main {
+      width: 100%;
+      text-align: right;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #182112;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .display-main.medium {
+      font-size: 1.75rem;
+    }
+
+    .display-main.small {
+      font-size: 1.35rem;
+    }
+
+    .display-main.error {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 1.15rem;
+      color: #7f1d1d;
+    }
+
+    /* แป้นกด */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .key {
+      height: 54px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+    }
+
+    .key:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+
+    .key:hover {
+      filter: brightness(1.06);
+    }
+
+    .key:active,
+    .key.is-pressed {
+      transform: translateY(3px);
+    }
+
+    /* ปุ่มตัวเลข */
+    .key-num {
+      background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+      color: #0f172a;
+      box-shadow: 0 4px 0 #94a3b8, 0 5px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-num:active,
+    .key-num.is-pressed {
+      box-shadow: 0 1px 0 #94a3b8, 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ปุ่มฟังก์ชัน CE / ⌫ */
+    .key-fn {
+      background: linear-gradient(180deg, #4b5563, #374151);
+      color: #f8fafc;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 #1f2937, 0 5px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-fn:active,
+    .key-fn.is-pressed {
+      box-shadow: 0 1px 0 #1f2937, 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ปุ่ม AC */
+    .key-ac {
+      background: linear-gradient(180deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 #7f1d1d, 0 5px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-ac:active,
+    .key-ac.is-pressed {
+      box-shadow: 0 1px 0 #7f1d1d, 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ปุ่มเครื่องหมาย + - × ÷ */
+    .key-op {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      color: #ffffff;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 0 #1d4ed8, 0 5px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-op:active,
+    .key-op.is-pressed {
+      box-shadow: 0 1px 0 #1d4ed8, 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .key-op.active {
+      background: linear-gradient(180deg, #dbeafe, #bfdbfe);
+      color: #1d4ed8;
+      box-shadow: 0 4px 0 #60a5fa, 0 0 0 2px #93c5fd;
+    }
+
+    /* ปุ่มเท่ากับ = */
+    .key-eq {
+      background: linear-gradient(180deg, #f97316, #ea580c);
+      color: #ffffff;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 0 #9a3412, 0 5px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-eq:active,
+    .key-eq.is-pressed {
+      box-shadow: 0 1px 0 #9a3412, 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .keyboard-hint {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    /* =========================================
+       Component ย่อย: <history-list>
+       ========================================= */
+    history-list {
+      width: 320px;
+      min-height: 440px;
+      max-height: 515px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .history-header h2 {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .clear-btn:hover {
+      background-color: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .history-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .history-item:hover {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .history-expression {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.98rem;
+      font-variant-numeric: tabular-nums;
+      color: #334155;
+      word-break: break-all;
+    }
+
+    .history-result {
+      font-weight: 700;
+      color: #ea580c;
+    }
+
+    .history-time {
+      font-size: 0.72rem;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .history-tip {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      padding: 24px 0;
+    }
+
+    @media (max-width: 720px) {
+      .workspace {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .calculator,
+      history-list {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      history-list {
+        min-height: 220px;
+        max-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="workspace">
+    <!-- Component หลัก: ตัวเครื่องคิดเลข -->
+    <section class="calculator" aria-label="เครื่องคิดเลข">
+      <div class="calc-brand-bar">
+        <div>
+          <span class="brand-name">CALC-PRO</span>
+          <span class="brand-model">DESKTOP MODEL</span>
+        </div>
+        <div class="solar-panel" aria-hidden="true"></div>
+      </div>
+
+      <div class="display-bezel">
+        <div class="display-screen" aria-live="polite">
+          <div id="display-expression" class="display-expression"></div>
+          <div id="display-main" class="display-main">0</div>
+        </div>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key key-ac" data-action="all-clear" data-key="Escape">AC</button>
+        <button type="button" class="key key-fn" data-action="clear-entry">CE</button>
+        <button type="button" class="key key-fn" data-action="backspace" data-key="Backspace" aria-label="ลบตัวอักษรล่าสุด">⌫</button>
+        <button type="button" class="key key-op" data-op="/" data-key="/" aria-label="หาร">÷</button>
+
+        <button type="button" class="key key-num" data-digit="7" data-key="7">7</button>
+        <button type="button" class="key key-num" data-digit="8" data-key="8">8</button>
+        <button type="button" class="key key-num" data-digit="9" data-key="9">9</button>
+        <button type="button" class="key key-op" data-op="*" data-key="*" aria-label="คูณ">×</button>
+
+        <button type="button" class="key key-num" data-digit="4" data-key="4">4</button>
+        <button type="button" class="key key-num" data-digit="5" data-key="5">5</button>
+        <button type="button" class="key key-num" data-digit="6" data-key="6">6</button>
+        <button type="button" class="key key-op" data-op="-" data-key="-" aria-label="ลบ">−</button>
+
+        <button type="button" class="key key-num" data-digit="1" data-key="1">1</button>
+        <button type="button" class="key key-num" data-digit="2" data-key="2">2</button>
+        <button type="button" class="key key-num" data-digit="3" data-key="3">3</button>
+        <button type="button" class="key key-op" data-op="+" data-key="+" aria-label="บวก">+</button>
+
+        <button type="button" class="key key-num" data-action="toggle-sign" aria-label="เปลี่ยนเครื่องหมายบวกลบ">±</button>
+        <button type="button" class="key key-num" data-digit="0" data-key="0">0</button>
+        <button type="button" class="key key-num" data-action="decimal" data-key=".">.</button>
+        <button type="button" class="key key-eq" data-action="equals" data-key="Enter" aria-label="เท่ากับ">=</button>
+      </div>
+
+      <p class="keyboard-hint">รองรับการพิมพ์ตัวเลข, + − × /, Enter และ Backspace จากคีย์บอร์ด</p>
+    </section>
+
+    <!-- Component ย่อย: ลิสท์ประวัติการคำนวณ -->
+    <history-list id="history-component"></history-list>
+  </main>
+
+  <script>
+    // =========================================================
+    // Component ย่อย: HistoryList
+    // รับรายการประวัติและ callback จาก Component หลัก
+    // =========================================================
+    class HistoryList extends HTMLElement {
+      constructor() {
+        super();
+        this._items = [];
+        this._onClear = null;
+        this._onSelect = null;
+      }
+
+      connectedCallback() {
+        this.render();
+      }
+
+      set history(items) {
+        this._items = Array.isArray(items) ? items : [];
+        this.render();
+      }
+
+      set onClear(callback) {
+        this._onClear = callback;
+      }
+
+      set onSelect(callback) {
+        this._onSelect = callback;
+      }
+
+      render() {
+        this.innerHTML = "";
+
+        const header = document.createElement("div");
+        header.className = "history-header";
+
+        const title = document.createElement("h2");
+        title.textContent = `ประวัติการคำนวณ (${this._items.length})`;
+        header.appendChild(title);
+
+        if (this._items.length > 0) {
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "clear-btn";
+          clearBtn.textContent = "ล้างประวัติ";
+          clearBtn.addEventListener("click", () => {
+            if (typeof this._onClear === "function") {
+              this._onClear();
+            }
+          });
+          header.appendChild(clearBtn);
+        }
+
+        this.appendChild(header);
+
+        if (this._items.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "empty-state";
+          empty.textContent = "ยังไม่มีประวัติการคำนวณ";
+          this.appendChild(empty);
+          return;
+        }
+
+        const ul = document.createElement("ul");
+        ul.className = "history-items";
+
+        this._items.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "history-item";
+          li.title = "คลิกเพื่อดึงผลลัพธ์นี้กลับไปคำนวณต่อ";
+
+          const exprSpan = document.createElement("span");
+          exprSpan.className = "history-expression";
+          exprSpan.textContent = `${item.expression} = `;
+
+          const resultSpan = document.createElement("span");
+          resultSpan.className = "history-result";
+          resultSpan.textContent = item.result;
+          exprSpan.appendChild(resultSpan);
+
+          const timeSpan = document.createElement("span");
+          timeSpan.className = "history-time";
+          timeSpan.textContent = item.time;
+
+          li.appendChild(exprSpan);
+          li.appendChild(timeSpan);
+          li.addEventListener("click", () => {
+            if (typeof this._onSelect === "function") {
+              this._onSelect(item.result);
+            }
+          });
+          ul.appendChild(li);
+        });
+
+        this.appendChild(ul);
+
+        const tip = document.createElement("p");
+        tip.className = "history-tip";
+        tip.textContent = "คลิกที่รายการเพื่อนำผลลัพธ์กลับไปคำนวณต่อ";
+        this.appendChild(tip);
+      }
+    }
+
+    customElements.define("history-list", HistoryList);
+
+    // =========================================================
+    // Component หลัก: CalculatorApp
+    // จัดการสถานะเครื่องคิดเลข แป้นกด คีย์บอร์ด และส่งข้อมูลให้ HistoryList
+    // =========================================================
+    class CalculatorApp {
+      constructor() {
+        this.history = [];
+        this.maxDigits = 14;
+
+        this.expressionEl = document.getElementById("display-expression");
+        this.displayEl = document.getElementById("display-main");
+        this.keypadEl = document.getElementById("keypad");
+        this.opButtons = Array.from(this.keypadEl.querySelectorAll(".key-op"));
+        this.historyComponent = document.getElementById("history-component");
+
+        // ส่ง callback ให้ Component ย่อย
+        this.historyComponent.onClear = () => this.clearHistory();
+        this.historyComponent.onSelect = (value) => this.loadValueFromHistory(value);
+
+        this.resetState();
+        this.bindEvents();
+        this.updateDisplay();
+        this.updateHistoryUI();
+      }
+
+      resetState() {
+        this.displayValue = "0";
+        this.expressionText = "";
+        this.firstOperand = null;
+        this.operator = null;
+        this.waitingForSecondOperand = false;
+        this.justEvaluated = false;
+        this.lastOperator = null;
+        this.lastSecondOperand = null;
+        this.hasError = false;
+      }
+
+      bindEvents() {
+        this.keypadEl.addEventListener("click", (event) => {
+          const btn = event.target.closest("button");
+          if (!btn) return;
+          this.handleButton(btn);
+        });
+
+        document.addEventListener("keydown", (event) => this.handleKeyDown(event));
+      }
+
+      handleButton(btn) {
+        if (btn.dataset.digit !== undefined) {
+          this.inputDigit(btn.dataset.digit);
+        } else if (btn.dataset.op) {
+          this.inputOperator(btn.dataset.op);
+        } else if (btn.dataset.action === "decimal") {
+          this.inputDecimal();
+        } else if (btn.dataset.action === "equals") {
+          this.evaluate();
+        } else if (btn.dataset.action === "all-clear") {
+          this.allClear();
+        } else if (btn.dataset.action === "clear-entry") {
+          this.clearEntry();
+        } else if (btn.dataset.action === "backspace") {
+          this.backspace();
+        } else if (btn.dataset.action === "toggle-sign") {
+          this.toggleSign();
+        }
+      }
+
+      handleKeyDown(event) {
+        const key = event.key;
+        let targetSelector = null;
+
+        if (key >= "0" && key <= "9") {
+          this.inputDigit(key);
+          targetSelector = `[data-key="${key}"]`;
+        } else if (key === ".") {
+          this.inputDecimal();
+          targetSelector = `[data-key="."]`;
+        } else if (["+", "-", "*", "/"].includes(key)) {
+          event.preventDefault();
+          this.inputOperator(key);
+          targetSelector = `[data-key="${key}"]`;
+        } else if (key === "Enter" || key === "=") {
+          event.preventDefault();
+          this.evaluate();
+          targetSelector = `[data-key="Enter"]`;
+        } else if (key === "Backspace") {
+          event.preventDefault();
+          this.backspace();
+          targetSelector = `[data-key="Backspace"]`;
+        } else if (key === "Escape") {
+          this.allClear();
+          targetSelector = `[data-key="Escape"]`;
+        }
+
+        if (targetSelector) {
+          const btn = this.keypadEl.querySelector(targetSelector);
+          if (btn) {
+            btn.classList.add("is-pressed");
+            setTimeout(() => btn.classList.remove("is-pressed"), 100);
+          }
+        }
+      }
+
+      opSymbol(op) {
+        const map = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+        return map[op] || op;
+      }
+
+      formatNumber(value) {
+        if (!Number.isFinite(value)) return "Error";
+        const rounded = Number(value.toPrecision(12));
+        if (Object.is(rounded, -0)) return "0";
+        return String(rounded);
+      }
+
+      formatDisplay(valueStr) {
+        if (this.hasError) return valueStr;
+        if (valueStr.includes("e") || valueStr.includes("E")) return valueStr;
+        const [intPart, decPart] = valueStr.split(".");
+        const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return decPart !== undefined ? `${formattedInt}.${decPart}` : formattedInt;
+      }
+
+      calculate(a, op, b) {
+        switch (op) {
+          case "+": return a + b;
+          case "-": return a - b;
+          case "*": return a * b;
+          case "/": return b === 0 ? null : a / b;
+          default: return b;
+        }
+      }
+
+      showDivisionByZeroError() {
+        this.resetState();
+        this.hasError = true;
+        this.displayValue = "ไม่สามารถหารด้วย 0";
+        this.updateDisplay();
+      }
+
+      pushHistory(num1, op, num2, result) {
+        const time = new Date().toLocaleTimeString("th-TH", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+
+        this.history.unshift({
+          expression: `${this.formatNumber(num1)} ${this.opSymbol(op)} ${this.formatNumber(num2)}`,
+          result: this.formatNumber(result),
+          time,
+        });
+
+        this.updateHistoryUI();
+      }
+
+      inputDigit(digit) {
+        if (this.hasError || this.justEvaluated) {
+          this.resetState();
+          this.displayValue = digit;
+          this.updateDisplay();
+          return;
+        }
+
+        if (this.waitingForSecondOperand) {
+          this.displayValue = digit;
+          this.waitingForSecondOperand = false;
+          this.updateDisplay();
+          return;
+        }
+
+        const digitCount = this.displayValue.replace(/[^0-9]/g, "").length;
+        if (digitCount >= this.maxDigits) return;
+
+        this.displayValue = this.displayValue === "0" ? digit : this.displayValue + digit;
+        this.updateDisplay();
+      }
+
+      inputDecimal() {
+        if (this.hasError || this.justEvaluated) {
+          this.resetState();
+          this.displayValue = "0.";
+          this.updateDisplay();
+          return;
+        }
+
+        if (this.waitingForSecondOperand) {
+          this.displayValue = "0.";
+          this.waitingForSecondOperand = false;
+          this.updateDisplay();
+          return;
+        }
+
+        if (!this.displayValue.includes(".")) {
+          this.displayValue += ".";
+          this.updateDisplay();
+        }
+      }
+
+      inputOperator(nextOp) {
+        if (this.hasError) return;
+
+        const currentValue = Number(this.displayValue);
+
+        if (this.operator && this.waitingForSecondOperand) {
+          this.operator = nextOp;
+          this.expressionText = `${this.formatNumber(this.firstOperand)} ${this.opSymbol(nextOp)}`;
+          this.updateDisplay();
+          return;
+        }
+
+        if (this.firstOperand === null || this.justEvaluated) {
+          this.firstOperand = currentValue;
+        } else if (this.operator) {
+          const result = this.calculate(this.firstOperand, this.operator, currentValue);
+          if (result === null) {
+            this.showDivisionByZeroError();
+            return;
+          }
+          this.pushHistory(this.firstOperand, this.operator, currentValue, result);
+          this.firstOperand = result;
+          this.displayValue = this.formatNumber(result);
+        }
+
+        this.operator = nextOp;
+        this.waitingForSecondOperand = true;
+        this.justEvaluated = false;
+        this.expressionText = `${this.formatNumber(this.firstOperand)} ${this.opSymbol(nextOp)}`;
+        this.updateDisplay();
+      }
+
+      evaluate() {
+        if (this.hasError) return;
+
+        let a;
+        let op;
+        let b;
+
+        if (this.operator !== null && this.firstOperand !== null) {
+          a = this.firstOperand;
+          op = this.operator;
+          b = Number(this.displayValue);
+        } else if (this.justEvaluated && this.lastOperator !== null) {
+          // กด = ซ้ำเพื่อคำนวณต่อด้วยค่าเดิม
+          a = Number(this.displayValue);
+          op = this.lastOperator;
+          b = this.lastSecondOperand;
+        } else {
+          return;
+        }
+
+        const result = this.calculate(a, op, b);
+        if (result === null) {
+          this.showDivisionByZeroError();
+          return;
+        }
+
+        this.pushHistory(a, op, b, result);
+
+        this.expressionText = `${this.formatNumber(a)} ${this.opSymbol(op)} ${this.formatNumber(b)} =`;
+        this.displayValue = this.formatNumber(result);
+        this.firstOperand = result;
+        this.lastOperator = op;
+        this.lastSecondOperand = b;
+        this.operator = null;
+        this.waitingForSecondOperand = true;
+        this.justEvaluated = true;
+        this.updateDisplay();
+      }
+
+      allClear() {
+        this.resetState();
+        this.updateDisplay();
+      }
+
+      clearEntry() {
+        if (this.hasError || this.justEvaluated) {
+          this.allClear();
+          return;
+        }
+        this.displayValue = "0";
+        this.updateDisplay();
+      }
+
+      backspace() {
+        if (this.hasError) {
+          this.allClear();
+          return;
+        }
+        if (this.waitingForSecondOperand || this.justEvaluated) return;
+
+        const next = this.displayValue.slice(0, -1);
+        this.displayValue = next === "" || next === "-" ? "0" : next;
+        this.updateDisplay();
+      }
+
+      toggleSign() {
+        if (this.hasError || this.displayValue === "0") return;
+
+        this.displayValue = this.displayValue.startsWith("-")
+          ? this.displayValue.slice(1)
+          : "-" + this.displayValue;
+
+        if (this.justEvaluated) {
+          this.firstOperand = Number(this.displayValue);
+        }
+        this.updateDisplay();
+      }
+
+      loadValueFromHistory(valueStr) {
+        const numeric = Number(valueStr);
+        if (!Number.isFinite(numeric)) return;
+        this.resetState();
+        this.displayValue = this.formatNumber(numeric);
+        this.firstOperand = numeric;
+        this.updateDisplay();
+      }
+
+      clearHistory() {
+        this.history = [];
+        this.updateHistoryUI();
+      }
+
+      updateDisplay() {
+        this.expressionEl.textContent = this.expressionText;
+        const formatted = this.formatDisplay(this.displayValue);
+        this.displayEl.textContent = formatted;
+
+        this.displayEl.classList.remove("medium", "small", "error");
+        if (this.hasError) {
+          this.displayEl.classList.add("error");
+        } else if (formatted.length > 14) {
+          this.displayEl.classList.add("small");
+        } else if (formatted.length > 10) {
+          this.displayEl.classList.add("medium");
+        }
+
+        // ไฮไลท์ปุ่มเครื่องหมายที่กำลังเลือกอยู่
+        this.opButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.op === this.operator && this.waitingForSecondOperand);
+        });
+      }
+
+      updateHistoryUI() {
+        this.historyComponent.history = [...this.history];
+      }
+    }
+
+    new CalculatorApp();
+  </script>
+</body>
+</html>
